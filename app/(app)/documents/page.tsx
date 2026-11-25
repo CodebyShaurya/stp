@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const summaryCards = [
-  { title: "Total Documents", value: "234", icon: FileText, color: "bg-sky-50 text-sky-600" },
+  { title: "Total Documents", value: "234 ", icon: FileText, color: "bg-sky-50 text-sky-600" },
   { title: "Lab Reports", value: "89", icon: FlaskConical, color: "bg-emerald-50 text-emerald-600" },
   { title: "Compliance Certificates", value: "67", icon: ShieldCheck, color: "bg-violet-50 text-violet-600" },
   { title: "SOPs", value: "78", icon: BookOpen, color: "bg-amber-50 text-amber-700" },
@@ -31,7 +31,7 @@ export default function DocumentsPage() {
             <Card key={c.title} className="flex items-center gap-4">
               <IconTile icon={c.icon} className={c.color} />
               <div>
-                <p className="text-sm text-slate-500">{c.title}</p>
+                <p className="text-sm text-slate-500 ">{c.title}</p>
                 <p className="text-3xl font-semibold tracking-tight text-ink">{c.value}</p>
               </div>
             </Card>
