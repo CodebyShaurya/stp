@@ -1,0 +1,55 @@
+import type { Alert } from "@/types";
+
+export const allAlerts: Alert[] = [
+  // Critical
+  { id: "AL-2041", plant: "STP Delhi 01", sourceId: "SENS-007", description: "DO level below threshold — aeration failure detected", severity: "critical", time: "6 min ago", status: "Open" },
+  { id: "AL-2039", plant: "STP Noida 04", sourceId: "SENS-031", description: "Effluent BOD exceeds discharge limit", severity: "critical", time: "22 min ago", status: "Open" },
+  { id: "AL-2033", plant: "STP Gurugram 01", sourceId: "PMP-003", description: "Main inlet pump motor overheating", severity: "critical", time: "1 hr ago", status: "Acknowledged" },
+  { id: "AL-2029", plant: "STP Delhi 06", sourceId: "SENS-019", description: "Chlorine dosing system failure", severity: "critical", time: "2 hr ago", status: "In progress" },
+  { id: "AL-2024", plant: "STP Faridabad 02", sourceId: "SENS-042", description: "pH level critical — below 5.0", severity: "critical", time: "3 hr ago", status: "In progress" },
+  { id: "AL-2019", plant: "STP Ghaziabad 01", sourceId: "PMP-008", description: "SBR tank overflow risk — water level critical", severity: "critical", time: "4 hr ago", status: "Acknowledged" },
+  { id: "AL-2014", plant: "STP Delhi 02", sourceId: "SENS-005", description: "Ammonia levels exceeding safe limits", severity: "critical", time: "5 hr ago", status: "Resolved" },
+  { id: "AL-2008", plant: "STP Noida 01", sourceId: "GW-002", description: "SCADA communication failure — plant offline", severity: "critical", time: "6 hr ago", status: "Resolved" },
+  // Warning
+  { id: "AL-2040", plant: "STP Delhi 03", sourceId: "PMP-012", description: "Pump vibration above normal range", severity: "warning", time: "34 min ago", status: "Acknowledged" },
+  { id: "AL-2038", plant: "STP Noida 02", sourceId: "SENS-024", description: "Turbidity sensor offline — backup engaged", severity: "warning", time: "1 hr ago", status: "In progress" },
+  { id: "AL-2036", plant: "STP Gurugram 04", sourceId: "SENS-028", description: "TSS reading above normal threshold", severity: "warning", time: "1.5 hr ago", status: "Open" },
+  { id: "AL-2034", plant: "STP Delhi 04", sourceId: "PMP-015", description: "Return sludge pump pressure fluctuation", severity: "warning", time: "2 hr ago", status: "Open" },
+  { id: "AL-2031", plant: "STP Faridabad 01", sourceId: "SENS-039", description: "Flow meter reading inconsistency detected", severity: "warning", time: "2.5 hr ago", status: "Acknowledged" },
+  { id: "AL-2028", plant: "STP Delhi 08", sourceId: "PMP-021", description: "Blower unit 2 running at reduced capacity", severity: "warning", time: "3 hr ago", status: "In progress" },
+  { id: "AL-2026", plant: "STP Noida 05", sourceId: "SENS-033", description: "Settling tank sludge blanket level high", severity: "warning", time: "3.5 hr ago", status: "Open" },
+  { id: "AL-2023", plant: "STP Gurugram 03", sourceId: "GW-006", description: "Network latency spike on sensor gateway", severity: "warning", time: "4 hr ago", status: "Acknowledged" },
+  { id: "AL-2021", plant: "STP Delhi 05", sourceId: "SENS-016", description: "COD levels trending upward — approaching limit", severity: "warning", time: "4.5 hr ago", status: "Open" },
+  { id: "AL-2018", plant: "STP Ghaziabad 03", sourceId: "PMP-009", description: "Chemical dosing pump low flow warning", severity: "warning", time: "5 hr ago", status: "Resolved" },
+  { id: "AL-2016", plant: "STP Delhi 07", sourceId: "SENS-014", description: "DO probe calibration due — readings may drift", severity: "warning", time: "5.5 hr ago", status: "Resolved" },
+  { id: "AL-2013", plant: "STP Noida 03", sourceId: "PMP-025", description: "Dewatering unit belt tension alert", severity: "warning", time: "6 hr ago", status: "Resolved" },
+  { id: "AL-2011", plant: "STP Faridabad 03", sourceId: "SENS-044", description: "Effluent temperature above optimal range", severity: "warning", time: "6.5 hr ago", status: "Resolved" },
+  { id: "AL-2009", plant: "STP Gurugram 05", sourceId: "GW-007", description: "Battery backup on sensor node running low", severity: "warning", time: "7 hr ago", status: "Resolved" },
+  { id: "AL-2006", plant: "STP Delhi 01", sourceId: "PMP-002", description: "Inlet screen motor drawing excess current", severity: "warning", time: "8 hr ago", status: "Resolved" },
+  { id: "AL-2004", plant: "STP Ghaziabad 02", sourceId: "SENS-036", description: "Conductivity sensor drift detected", severity: "warning", time: "9 hr ago", status: "Resolved" },
+  { id: "AL-2002", plant: "STP Noida 02", sourceId: "PMP-026", description: "Aerator motor bearing wear indicator active", severity: "warning", time: "10 hr ago", status: "Resolved" },
+  // Info
+  { id: "AL-2035", plant: "STP Gurugram 04", sourceId: "GW-009", description: "Gateway sync delayed — auto-retry scheduled", severity: "info", time: "3 hr ago", status: "Open" },
+  { id: "AL-2032", plant: "STP Delhi 02", sourceId: "SYS-001", description: "Firmware update available for sensor cluster B", severity: "info", time: "3 hr ago", status: "Open" },
+  { id: "AL-2030", plant: "STP Noida 01", sourceId: "SYS-002", description: "Scheduled maintenance reminder — clarifier inspection", severity: "info", time: "3.5 hr ago", status: "Acknowledged" },
+  { id: "AL-2027", plant: "STP Delhi 03", sourceId: "SYS-003", description: "Daily compliance report generated successfully", severity: "info", time: "4 hr ago", status: "Resolved" },
+  { id: "AL-2025", plant: "STP Gurugram 02", sourceId: "GW-005", description: "Sensor data backfill completed for 11/24 gap", severity: "info", time: "4.5 hr ago", status: "Resolved" },
+  { id: "AL-2022", plant: "STP Faridabad 01", sourceId: "SYS-004", description: "New operator access provisioned — audit log updated", severity: "info", time: "5 hr ago", status: "Resolved" },
+  { id: "AL-2020", plant: "STP Delhi 04", sourceId: "SYS-005", description: "Data retention policy applied — 90-day archive rotated", severity: "info", time: "5.5 hr ago", status: "Resolved" },
+  { id: "AL-2017", plant: "STP Noida 03", sourceId: "GW-004", description: "Gateway firmware updated to v3.2.1", severity: "info", time: "6 hr ago", status: "Resolved" },
+  { id: "AL-2015", plant: "STP Delhi 06", sourceId: "SYS-006", description: "Monthly calibration cycle completed", severity: "info", time: "7 hr ago", status: "Resolved" },
+  { id: "AL-2012", plant: "STP Ghaziabad 01", sourceId: "SYS-007", description: "Backup generator test completed — all OK", severity: "info", time: "8 hr ago", status: "Resolved" },
+  { id: "AL-2010", plant: "STP Gurugram 01", sourceId: "SYS-008", description: "Lab sample collection reminder dispatched", severity: "info", time: "8.5 hr ago", status: "Resolved" },
+  { id: "AL-2007", plant: "STP Delhi 05", sourceId: "GW-003", description: "Network topology change detected — no impact", severity: "info", time: "9 hr ago", status: "Resolved" },
+  { id: "AL-2005", plant: "STP Faridabad 03", sourceId: "SYS-009", description: "Permit renewal reminder — expires in 30 days", severity: "info", time: "10 hr ago", status: "Resolved" },
+  { id: "AL-2003", plant: "STP Noida 04", sourceId: "SYS-010", description: "Sensor health check passed — all nominal", severity: "info", time: "11 hr ago", status: "Resolved" },
+  { id: "AL-2001", plant: "STP Delhi 08", sourceId: "SYS-011", description: "System reboot completed — uptime counter reset", severity: "info", time: "12 hr ago", status: "Resolved" },
+];
+
+export const alertSummaryCounts = {
+  total: allAlerts.length,
+  critical: allAlerts.filter((a) => a.severity === "critical").length,
+  warning: allAlerts.filter((a) => a.severity === "warning").length,
+  info: allAlerts.filter((a) => a.severity === "info").length,
+  resolvedToday: allAlerts.filter((a) => a.status === "Resolved").length,
+};
