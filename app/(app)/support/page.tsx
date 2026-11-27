@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { LifeBuoy, Phone, Mail, FileQuestion, BookOpen, ExternalLink, Send } from "lucide-react";
+import { LifeBuoy, Phone, Mail, FileQuestion, BookOpen } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Card, IconTile } from "@/components/ui/Card";
+import { SupportTicketForm } from "@/components/support/SupportTicketForm";
 
 export const metadata: Metadata = {
   title: "Support & Documentation",
@@ -93,43 +94,7 @@ export default function SupportPage() {
               </div>
             </div>
 
-            <form className="space-y-3 text-xs" onSubmit={(e) => e.preventDefault()}>
-              <div>
-                <label className="block text-slate-500 mb-1">Issue Category</label>
-                <select className="w-full rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-ink outline-none focus:border-brand">
-                  <option>Sensor Hardware Fault</option>
-                  <option>Gateway Connectivity / Offline</option>
-                  <option>SCADA Integration Anomaly</option>
-                  <option>Data Sync / Reporting Discrepancy</option>
-                  <option>Access & User Provisioning</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-slate-500 mb-1">Affected Plant Location</label>
-                <input
-                  type="text"
-                  placeholder="e.g. STP Delhi 01 (Okhla Phase-III)"
-                  className="w-full rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-ink outline-none focus:border-brand placeholder:text-slate-400"
-                />
-              </div>
-
-              <div>
-                <label className="block text-slate-500 mb-1">Description & Observed Behavior</label>
-                <textarea
-                  rows={4}
-                  placeholder="Describe the issue, error codes, and troubleshooting steps taken so far..."
-                  className="w-full rounded-xl border border-slate-200 bg-canvas px-3 py-2 text-ink outline-none focus:border-brand placeholder:text-slate-400 resize-none"
-                />
-              </div>
-
-              <button
-                type="button"
-                className="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 font-medium text-white transition hover:bg-brand-dark"
-              >
-                <Send size={13} /> Submit Ticket
-              </button>
-            </form>
+            <SupportTicketForm />
           </Card>
         </div>
       </main>
