@@ -24,15 +24,15 @@ export default function DocumentsPage() {
         title="Documents & Lab Reports"
         subtitle="Access compliance documents, lab analysis reports, and regulatory filings."
       />
-      <main className="space-y-5 px-4 pb-10 sm:px-8">
+      <main className="space-y-4 px-3.5 pb-9 sm:px-7">
         {/* Summary cards */}
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {summaryCards.map((c) => (
-            <Card key={c.title} className="flex items-center gap-4">
+            <Card key={c.title} className="flex items-center gap-3.5">
               <IconTile icon={c.icon} className={c.color} />
               <div>
-                <p className="text-sm text-slate-500 ">{c.title}</p>
-                <p className="text-3xl font-semibold tracking-tight text-ink">{c.value}</p>
+                <p className="text-xs text-slate-500">{c.title}</p>
+                <p className="text-2xl font-semibold tracking-tight text-ink">{c.value}</p>
               </div>
             </Card>
           ))}
