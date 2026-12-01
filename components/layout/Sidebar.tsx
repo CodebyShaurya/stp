@@ -4,12 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Droplets, LifeBuoy, LogOut, Menu, X } from "lucide-react";
 import { navGroups } from "@/lib/nav";
-import { currentUser } from "@/lib/session";
+import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
-
-const groups = navGroups
-  .map((g) => ({ ...g, items: g.items.filter((i) => i.roles.includes(currentUser.role)) }))
-  .filter((g) => g.items.length > 0);
 
 const Logo = () => (
   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand text-white"><Droplets size={22} aria-hidden="true" /></span>
@@ -18,7 +14,12 @@ const Logo = () => (
 export function Sidebar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { user, logout } = useSession();
   const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  const groups = navGroups
+    .map((g) => ({ ...g, items: g.items.filter((i) => i.roles.includes(user.role)) }))
+    .filter((g) => g.items.length > 0);
 
   return (
     <>
@@ -39,8 +40,8 @@ export function Sidebar() {
         </nav>
         <div className="flex flex-col items-center gap-3">
           <Link href="/support" title="Help / Support" aria-label="Help and support" className="flex h-12 w-12 items-center justify-center rounded-2xl text-slate-500 hover:bg-canvas hover:text-ink"><LifeBuoy size={22} aria-hidden="true" /></Link>
-          <Link href="/login" title="Log out" aria-label="Log out" className="flex h-12 w-12 items-center justify-center rounded-2xl text-slate-500 hover:bg-canvas hover:text-ink"><LogOut size={22} aria-hidden="true" /></Link>
-          <span title={currentUser.name} className="flex h-11 w-11 items-center justify-center rounded-full bg-chip text-sm font-semibold text-ink">{currentUser.initials}</span>
+          <button onClick={logout} title="Log out" aria-label="Log out" className="flex h-12 w-12 items-center justify-center rounded-2xl text-slate-500 hover:bg-canvas hover:text-ink transition"><LogOut size={22} aria-hidden="true" /></button>
+          <span title={`${user.name} (${user.roleLabel})`} className="flex h-11 w-11 items-center justify-center rounded-full bg-chip text-sm font-semibold text-ink">{user.initials}</span>
         </div>
       </aside>
 
@@ -72,7 +73,7 @@ export function Sidebar() {
             </nav>
             <div className="mt-6 space-y-1 border-t border-slate-100 pt-4">
               <Link href="/support" className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-slate-600 hover:bg-canvas"><LifeBuoy size={20} aria-hidden="true" />Help / Support</Link>
-              <Link href="/login" className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-slate-600 hover:bg-canvas"><LogOut size={20} aria-hidden="true" />Log out</Link>
+              <button onClick={() => { setOpen(false); logout(); }} className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-slate-600 hover:bg-canvas text-left transition"><LogOut size={20} aria-hidden="true" />Log out</button>
             </div>
           </aside>
         </div>

@@ -21,10 +21,15 @@ export function SensorReadingCard() {
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <IconTile icon={Droplets} />
-          <h3 className="text-lg font-medium text-ink">Sensor Readings</h3>
+          <div>
+            <h3 className="text-lg font-medium text-ink">Sensor Readings</h3>
+            <span className="inline-block rounded-full bg-indigo-50 px-2 py-0.2 text-[10px] font-semibold text-indigo-700">
+              15-Min Rolling Avg Active
+            </span>
+          </div>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Online
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Live Stream
         </span>
       </div>
       <p className="mt-3 text-xs text-slate-500">{current.label} / STP Delhi 01 / Updated 2 min ago</p>

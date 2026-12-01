@@ -11,6 +11,8 @@ export interface User {
 }
 
 export const roleLabels: Record<Role, string> = {
+  admin: "Administrator",
+  engineer: "Site Engineer",
   super_admin: "Super Admin",
   org_admin: "Organization Admin",
   regional_manager: "Regional Manager",
@@ -21,6 +23,24 @@ export const roleLabels: Record<Role, string> = {
 };
 
 export const users: User[] = [
+  {
+    id: "usr-admin",
+    name: "Aarav Sharma",
+    email: "admin@stpmonitor.in",
+    role: "admin",
+    assignedPlants: ["All Plants (Delhi NCR)"],
+    status: "Active",
+    lastLogin: "Active now",
+  },
+  {
+    id: "usr-engineer",
+    name: "Vikram Singh",
+    email: "engineer@stpmonitor.in",
+    role: "engineer",
+    assignedPlants: ["STP Delhi 01", "STP Noida 02", "STP Gurugram 04"],
+    status: "Active",
+    lastLogin: "15 min ago",
+  },
   {
     id: "u-001",
     name: "Rajesh Sharma",

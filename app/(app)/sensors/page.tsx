@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
-import { Cpu, CheckCircle2, AlertOctagon, Wrench } from "lucide-react";
+import { Cpu, CheckCircle2, Radio, Activity } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Card, IconTile } from "@/components/ui/Card";
 import { SensorsTable } from "@/components/sensors/SensorsTable";
 
 export const metadata: Metadata = {
-  title: "Sensors & Equipment",
-  description: "Real-time sensor status, equipment health, and device management across all STP sites.",
+  title: "Sensors & 15-Min Moving Averages",
+  description: "Real-time sensor telemetry, equipment health, and 15-minute moving average telemetry streams.",
 };
 
 const summaryCards = [
-  { title: "Total Sensors", value: "1,280", icon: Cpu, color: "bg-sky-50 text-sky-600", subtitle: "DO, pH, Turbidity, Flow, TSS" },
-  { title: "Sensors Online", value: "1,248", icon: CheckCircle2, color: "bg-emerald-50 text-emerald-600", subtitle: "97.5% availability rate" },
-  { title: "Sensors Offline", value: "32", icon: AlertOctagon, color: "bg-rose-50 text-rose-600", subtitle: "Telemetry sync pending" },
-  { title: "Equipment Units", value: "186", icon: Wrench, color: "bg-amber-50 text-amber-700", subtitle: "Blowers, pumps, clarifiers" },
+  { title: "Active Sensor Probes", value: "1,248", icon: Cpu, color: "bg-sky-50 text-sky-600", subtitle: "97.5% online / 1,280 total" },
+  { title: "15-Min Moving Avg Rate", value: "98.4%", icon: Radio, color: "bg-indigo-50 text-indigo-600", subtitle: "Nominal operational band" },
+  { title: "15m Parameter Deviations", value: "4", icon: Activity, color: "bg-amber-50 text-amber-700", subtitle: "DO & TSS threshold drifts" },
+  { title: "Telemetry Heartbeat Sync", value: "15s Ping", icon: CheckCircle2, color: "bg-emerald-50 text-emerald-600", subtitle: "Edge MQTT broker nominal" },
 ];
 
 export default function SensorsPage() {
   return (
     <>
       <Header
-        title="Sensors & Equipment"
-        subtitle="Real-time sensor status, equipment health, and device telemetry."
+        title="Sensors & Equipment (15-Minute Moving Averages)"
+        subtitle="Site engineer supervisory telemetry: Real-time sensor probing with rolling 15-minute time window averages."
       />
       <main className="space-y-4 px-3.5 pb-9 sm:px-7">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

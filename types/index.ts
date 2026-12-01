@@ -3,6 +3,7 @@ export type PlantStatus = "healthy" | "warning" | "critical";
 export type Period = "D" | "W" | "M";
 export type Range = "24H" | "7D" | "30D";
 export type Role =
+  | "admin" | "engineer"
   | "super_admin" | "org_admin" | "regional_manager" | "plant_manager"
   | "maintenance_engineer" | "site_operator" | "auditor";
 

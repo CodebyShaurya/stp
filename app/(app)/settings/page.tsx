@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Card, IconTile } from "@/components/ui/Card";
-import { currentUser } from "@/lib/session";
+import { useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
 interface Threshold {
@@ -35,6 +35,7 @@ const defaultThresholds: Threshold[] = [
 ];
 
 export default function SettingsPage() {
+  const { user } = useSession();
   const [saved, setSaved] = useState(false);
   const [emailAlerts, setEmailAlerts] = useState(true);
   const [smsAlerts, setSmsAlerts] = useState(true);
@@ -304,12 +305,12 @@ export default function SettingsPage() {
             <div className="divide-y divide-slate-100 text-xs">
               <div className="flex items-center justify-between py-2.5">
                 <span className="text-slate-500">Current User</span>
-                <span className="font-medium text-ink">{currentUser.name}</span>
+                <span className="font-medium text-ink">{user.name}</span>
               </div>
               <div className="flex items-center justify-between py-2.5">
                 <span className="text-slate-500">Role Assigned</span>
                 <span className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
-                  {currentUser.roleLabel}
+                  {user.roleLabel}
                 </span>
               </div>
               <div className="flex items-center justify-between py-2.5">

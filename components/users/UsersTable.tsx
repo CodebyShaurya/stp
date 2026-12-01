@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 
 const filterOptions: { label: string; value: Role | "all" }[] = [
   { label: "All", value: "all" },
+  { label: "Administrator", value: "admin" },
+  { label: "Site Engineer", value: "engineer" },
   { label: "Organization Admin", value: "org_admin" },
   { label: "Regional Manager", value: "regional_manager" },
   { label: "Plant Manager", value: "plant_manager" },
