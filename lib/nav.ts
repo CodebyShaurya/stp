@@ -67,7 +67,7 @@ export const navGroups: NavGroup[] = [
   {
     title: "Overview",
     items: [
-      { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, roles: allRoles },
+      // { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, roles: allRoles },
       { label: "Locations & Gateways", href: "/locations", icon: MapPin, roles: allRoles },
       // Sensors: hidden for Admin
       { label: "Sensors (15m Avg)", href: "/sensors", icon: Cpu, roles: sensorRoles },

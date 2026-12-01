@@ -23,7 +23,7 @@ export function Sidebar() {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-24 flex-col items-center bg-white py-6 lg:flex" aria-label="Primary">
+      <aside className="fixed inset-y-0 left-0 z-20 hidden w-20 flex-col items-center bg-white py-6 lg:flex" aria-label="Primary">
         <Link href="/dashboard" aria-label="STP Monitor home"><Logo /></Link>
         <nav className="mt-8 flex flex-1 flex-col items-center gap-3 overflow-y-auto">
           {groups.map((g, gi) => (
@@ -41,7 +41,7 @@ export function Sidebar() {
         <div className="flex flex-col items-center gap-3">
           <Link href="/support" title="Help / Support" aria-label="Help and support" className="flex h-12 w-12 items-center justify-center rounded-2xl text-slate-500 hover:bg-canvas hover:text-ink"><LifeBuoy size={22} aria-hidden="true" /></Link>
           <button type="button" onClick={() => logout()} title="Log out" aria-label="Log out" className="flex h-12 w-12 items-center justify-center rounded-2xl text-slate-500 hover:bg-canvas hover:text-ink transition cursor-pointer"><LogOut size={22} aria-hidden="true" /></button>
-          <span title={`${user.name} (${user.roleLabel})`} className="flex h-11 w-11 items-center justify-center rounded-full bg-chip text-sm font-semibold text-ink">{user.initials}</span>
+          {/* <span title={`${user.name} (${user.roleLabel})`} className="flex h-11 w-11 items-center justify-center rounded-full bg-chip text-sm font-semibold text-ink">{user.initials}</span> */}
         </div>
       </aside>
 
