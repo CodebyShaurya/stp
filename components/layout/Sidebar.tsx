@@ -40,7 +40,7 @@ export function Sidebar() {
         </nav>
         <div className="flex flex-col items-center gap-3">
           <Link href="/support" title="Help / Support" aria-label="Help and support" className="flex h-12 w-12 items-center justify-center rounded-2xl text-slate-500 hover:bg-canvas hover:text-ink"><LifeBuoy size={22} aria-hidden="true" /></Link>
-          <button onClick={logout} title="Log out" aria-label="Log out" className="flex h-12 w-12 items-center justify-center rounded-2xl text-slate-500 hover:bg-canvas hover:text-ink transition"><LogOut size={22} aria-hidden="true" /></button>
+          <button type="button" onClick={() => logout()} title="Log out" aria-label="Log out" className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-2xl text-slate-500 hover:bg-canvas hover:text-ink transition"><LogOut size={22} aria-hidden="true" /></button>
           <span title={`${user.name} (${user.roleLabel})`} className="flex h-11 w-11 items-center justify-center rounded-full bg-chip text-sm font-semibold text-ink">{user.initials}</span>
         </div>
       </aside>
@@ -72,8 +72,8 @@ export function Sidebar() {
               ))}
             </nav>
             <div className="mt-6 space-y-1 border-t border-slate-100 pt-4">
-              <Link href="/support" className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-slate-600 hover:bg-canvas"><LifeBuoy size={20} aria-hidden="true" />Help / Support</Link>
-              <button onClick={() => { setOpen(false); logout(); }} className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-slate-600 hover:bg-canvas text-left transition"><LogOut size={20} aria-hidden="true" />Log out</button>
+              <Link href="/support" onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-slate-600 hover:bg-canvas"><LifeBuoy size={20} aria-hidden="true" />Help / Support</Link>
+              <button type="button" onClick={() => { setOpen(false); logout(); }} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-slate-600 hover:bg-canvas text-left transition"><LogOut size={20} aria-hidden="true" />Log out</button>
             </div>
           </aside>
         </div>
